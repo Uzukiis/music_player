@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:just_audio/just_audio.dart';
 import 'package:music_player/homepages/home_page.dart';
 
 class CardsScreen extends StatelessWidget {
