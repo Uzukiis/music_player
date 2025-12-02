@@ -51,7 +51,7 @@ class _HomePageState extends State<HomePage> {
           child: const Icon(Icons.add),
       ),
       body: SafeArea(
-        child: addedAudios.isEmpty ? const NothingHerePage() : const CardsScreen(),
+        child: addedAudios.isEmpty ? const NothingHerePage() : CardsScreen(),
       ),
               
           );

@@ -1,40 +1,67 @@
 import 'package:flutter/material.dart';
 
+
+const Color pink = Color.fromARGB(255, 255, 121, 166);
+const Color darkText = Color.fromARGB(255, 15, 15, 15);
+const Color border =  Color.fromARGB(175, 15, 15, 15);
 final ThemeData themeData = ThemeData(
         floatingActionButtonTheme: FloatingActionButtonThemeData(
-          backgroundColor: const Color.fromARGB(255, 255, 121, 166),
-          foregroundColor: const Color.fromARGB(175, 15, 15, 15),
+          backgroundColor: pink,
+          foregroundColor: darkText,
           elevation: 5,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
+          shape:  RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(15)),
             side: BorderSide(
-              color: const Color.fromARGB(175, 15, 15, 15),
+              color: border,
             
               width: 3,
             ),
         ),
 
         ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
+        elevatedButtonTheme:  ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
             ),
             side: const BorderSide(
-              color: Color.fromARGB(175, 15, 15, 15),
+              color: border,
               width: 3,
             ),
-            backgroundColor: const Color.fromARGB(255, 255, 121, 166),
-            foregroundColor: const Color.fromARGB(255, 15, 15, 15),
+            backgroundColor: pink,
+            foregroundColor: darkText,
             elevation: 5,
             textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+          ),
+        ),
+        listTileTheme: const ListTileThemeData(
+          textColor: darkText,
+          iconColor: darkText,
+          tileColor: pink,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(15)),
+            side: BorderSide(
+              color: border,
+              width: 3,
+            ),
+          ),
+        ),
+        cardTheme: const CardThemeData(
+          color: pink,
+          elevation:5,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(15)),
+            side: BorderSide(
+              color: border,
+              width: 3,
+            ),
           ),
         ),
         textTheme: const TextTheme(
           bodyLarge: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.w600,
-            color: Color.fromARGB(255, 15, 15, 15),
+            color: darkText,
           ),
         ),
         colorScheme: ColorScheme.fromSeed(
