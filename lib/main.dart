@@ -11,11 +11,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: themeData, 
-      home: const HomePage(),
-        );
-      
-    
+    return MaterialApp(theme: themeData, home: const HomePage());
   }
 }

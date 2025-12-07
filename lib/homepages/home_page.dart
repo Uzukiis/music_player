@@ -6,12 +6,6 @@ import 'package:just_audio/just_audio.dart';
 //import "package:audioplayers/audioplayers.dart";
 import "nothing_here_page.dart";
 
-
-List<MyFile> addedAudios = [];
-final player = AudioPlayer();
-
-
-
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -20,41 +14,69 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  void selectAndPlayAudio() async {
-  FilePickerResult? result = await FilePicker.platform.pickFiles(
-    allowMultiple: true,
-    type: FileType.custom,
-    allowedExtensions: ['mp3', 'wav', 'aac', 'ogg'],
-  );
 
-  if (result != null) {
-    final PlatformFile pickedFile = result.files.first;
-    if (pickedFile.path != null) {
-      MyFile audio = MyFile(pickedFile.name, pickedFile.path!);
-      print(audio);
-      setState(() {
-      addedAudios.add(audio);});
-      debugPrint("THE RESULT:    ${addedAudios[0]}");
-      await Future.delayed(Duration(milliseconds: 50));
-      await player.setFilePath(pickedFile.path!);
-      await player.play();
-      //await player.play(DeviceFileSource(pickedFile.path!));
+  bool _isPickingFiles = false;
+  final List<MyFile> _addedAudios = [];
+  final _player = AudioPlayer();
+
+  @override
+  void dispose() {
+    _player.dispose();
+    super.dispose();
+  }
+
+  void _selectAudio() async {
+try {
+    setState(() {
+      _isPickingFiles = true;
+    });
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      allowMultiple: true,
+      type: FileType.custom,
+      allowedExtensions: ['mp3', 'wav', 'aac', 'ogg'],
+    );
+
+    if (result != null) {
+      final PlatformFile pickedFile = result.files.first;
+      if (pickedFile.path != null) {
+        MyFile audio = MyFile(pickedFile.name, pickedFile.path!);
+        if (_addedAudios.any((element) => element.name == audio.name)) {
+          debugPrint("\n\n\nFILE ALREADY ADDED:    ${audio.name}\n\n\n");
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              behavior: SnackBarBehavior.floating,
+              content: Text("File already added: ${audio.name}"),
+            ),
+          );
+        } else {
+          setState(() {
+            _addedAudios.add(audio);
+          });
+        }
+        debugPrint("\n\n\nTHE RESULT:    ${audio.name}\n\n\n");
+      }
     }
   }
-}
+  catch (e) {
+    debugPrint("\n\n\nERROR PICKING FILE:    $e\n\n\n");
+   } finally {
+    setState(() {
+      _isPickingFiles = false;
+    });
+   }}
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: FloatingActionButton(
-          onPressed:  selectAndPlayAudio,
-          child: const Icon(Icons.add),
+        onPressed: _isPickingFiles ? null : _selectAudio,
+        child: const Icon(Icons.add),
       ),
       body: SafeArea(
-        child: addedAudios.isEmpty ? const NothingHerePage() : CardsScreen(),
+        child: _addedAudios.isEmpty
+            ? NothingHerePage(onAddFiles: _selectAudio)
+            : CardsScreen(player: _player, audios: _addedAudios),
       ),
-              
-          );
-   
+    );
   }
 }
