@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'homepages/home_page.dart';
 import 'theme_styles.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
-void main() {
+void main() async {
+  await Hive.initFlutter();
+  var box = await Hive.openBox('box');
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MainApp());
 }
 

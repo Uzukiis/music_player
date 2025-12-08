@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:music_player/homepages/cards_screen.dart';
 import "../files.dart";
 import 'package:just_audio/just_audio.dart';
 //import "package:audioplayers/audioplayers.dart";
 import "nothing_here_page.dart";
+import '../components/playing_bar.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -14,6 +16,9 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final Box thisbox = Hive.box('box');
+
+  MyFile? currentlyPlaying;
 
   bool _isPickingFiles = false;
   final List<MyFile> _addedAudios = [];
@@ -52,6 +57,8 @@ try {
           setState(() {
             _addedAudios.add(audio);
           });
+            thisbox.put('addedAudios', _addedAudios);
+            debugPrint("\n\n\nBOX CONTENTS:    ${thisbox.get('addedAudios')[0].name}\n\n\n");
         }
         debugPrint("\n\n\nTHE RESULT:    ${audio.name}\n\n\n");
       }
@@ -68,15 +75,28 @@ try {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        onPressed: _isPickingFiles ? null : _selectAudio,
-        child: const Icon(Icons.add),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      floatingActionButton: Padding(
+        padding: const EdgeInsetsGeometry.only(bottom: 50),
+        child: FloatingActionButton(
+          onPressed: _isPickingFiles ? null : _selectAudio,
+          child: const Icon(Icons.add),
+        ),
       ),
       body: SafeArea(
         child: _addedAudios.isEmpty
             ? NothingHerePage(onAddFiles: _selectAudio)
-            : CardsScreen(player: _player, audios: _addedAudios),
+            : CardsScreen(player: _player, audios: _addedAudios, onPlay: (MyFile file) {
+                setState(() {
+                  currentlyPlaying = file;
+                });
+              },),
       ),
+      bottomSheet: PlayingBar(
+        songTitle: currentlyPlaying != null ? currentlyPlaying!.name : "No song playing",
+        player: _player,
+      ),
+      
     );
   }
 }
